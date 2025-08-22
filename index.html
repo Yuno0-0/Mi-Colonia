@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mi Colonia - Tegucigalpa</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Mi Colonia 🏘️</h1>
+    <p>Conectando colonias de Tegucigalpa</p>
+  </header>
+
+  <main>
+    <!-- Registro de perfil -->
+    <section id="perfil">
+      <h2>Crear perfil</h2>
+      <form id="formPerfil">
+        <label>Nombre:
+          <input type="text" id="nombre" required />
+        </label>
+
+        <label>Colonia:
+          <select id="coloniaSelect" required onchange="mostrarOtraColonia(this.value)">
+            <option value="">Selecciona una colonia</option>
+            <option value="Calpule">Calpule</option>
+            <option value="Kennedy">Kennedy</option>
+            <option value="El Sitio">El Sitio</option>
+            <option value="Las Torres">Las Torres</option>
+            <option value="otra">Otra (escribir)</option>
+          </select>
+        </label>
+
+        <label id="otraColoniaLabel" class="oculto">Nombre de la colonia:
+          <input type="text" id="coloniaPersonalizada" />
+        </label>
+
+        <label>
+          <input type="checkbox" id="anonimo" />
+          Usar perfil anónimo
+        </label>
+        <button type="submit">Guardar perfil</button>
+      </form>
+    </section>
+
+    <!-- Navegación -->
+    <nav class="oculto" id="menuNav">
+      <button onclick="mostrarSeccion('denuncias')">Denuncias</button>
+      <button onclick="mostrarSeccion('avisos')">Avisos</button>
+      <button onclick="mostrarSeccion('emprendimientos')">Emprendimientos</button>
+      <button onclick="reiniciarPerfil()">Cambiar de perfil</button>
+    </nav>
+
+    <!-- Secciones -->
+    <section id="denuncias" class="oculto">
+      <h2>Denuncias</h2>
+      <ul id="listaDenuncias"></ul>
+
+      <h3>Hacer una denuncia</h3>
+      <form id="formDenuncia">
+        <label>Tipo:
+          <select id="tipoDenuncia">
+            <option>Mal estacionamiento</option>
+            <option>Maltrato animal</option>
+            <option>Violencia doméstica</option>
+            <option>Otros</option>
+          </select>
+        </label>
+        <label>Descripción:
+          <textarea id="descripcionDenuncia" required></textarea>
+        </label>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <section id="avisos" class="oculto">
+      <h2>Avisos</h2>
+      <ul id="listaAvisos"></ul>
+    </section>
+
+    <section id="emprendimientos" class="oculto">
+      <h2>Emprendimientos en la colonia</h2>
+      <div class="emprendimiento">
+        <h3>🍽️ Pupusería La Doña</h3>
+        <p>Pupusas de frijol con queso. Calle principal.</p>
+      </div>
+      <div class="emprendimiento">
+        <h3>📦 Tiendita Express</h3>
+        <p>Delivery local. WhatsApp: 8888-9999</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Mi Colonia | Simulación de barrios en Tegucigalpa</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
